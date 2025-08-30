@@ -1,0 +1,21 @@
+{
+    "name": "fullstack-project",
+    "version": "1.0.0",
+    "description": "React + Vite + NestJS + MongoDB + TypeScript 项目",
+    "scripts": {
+      "start": "concurrently \"pnpm server:start\" \"pnpm client:start\"",
+      "server:start": "cd server && pnpm start",
+      "server:dev": "cd server && pnpm start:dev",
+      "server:build": "cd server && pnpm build",
+      "client:start": "cd client && pnpm dev",
+      "client:build": "cd client && pnpm build",
+      "install:all": "pnpm install && cd server && pnpm install && cd ../client && pnpm install",
+      "dev": "concurrently \"pnpm server:dev\" \"pnpm client:start\"",
+      "build": "pnpm server:build && pnpm client:build",
+      "test": "concurrently \"cd server && pnpm test\" \"cd client && pnpm test\""
+    },
+    "devDependencies": {
+      "concurrently": "^8.2.1"
+    }
+  }
+  

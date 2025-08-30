@@ -1,0 +1,76 @@
+# ==============================
+# 1. 通用包管理工具相关（根目录可能生成的文件）
+# ==============================
+# pnpm 相关（你的项目用 pnpm，需优先排除）
+pnpm-lock.yaml
+node_modules/          # 根目录若执行过 pnpm install 生成的依赖（虽你项目可能子目录单独装，但防误操作）
+.pnpm-store/           # pnpm 缓存目录
+pnpm-workspace.yaml    # 若后续用 pnpm workspace 管理子项目，需排除（当前可选）
+
+# npm/yarn 兼容（若团队有人混用，可选）
+package-lock.json
+yarn.lock
+yarn-error.log
+
+
+# ==============================
+# 2. 构建/打包产物（根目录若有全局构建脚本生成的文件）
+# ==============================
+dist/          # 若后续根目录加全局构建脚本，生成的产物目录
+build/         # 同上，部分工具默认产物目录
+*.zip          # 若有压缩包（如部署包）
+*.tar.gz
+
+
+# ==============================
+# 3. 系统/IDE 生成的垃圾文件（跨平台通用）
+# ==============================
+# 操作系统通用
+.DS_Store              # Mac 系统隐藏文件
+Thumbs.db              # Windows 缩略图缓存
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Desktop.ini
+
+# 编辑器/IDE 配置（避免提交个人开发环境配置）
+.idea/                 # IntelliJ 系列（WebStorm、IDEA 等）
+.vscode/               # VS Code（若团队无共享配置，建议排除；若需共享，可单独保留 .vscode/extensions.json 等）
+*.swp                  # Vim 临时文件
+*.swo
+*.suo                  # Visual Studio 配置文件
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+
+# ==============================
+# 4. 日志/临时文件（根目录可能生成的调试文件）
+# ==============================
+logs/
+log.txt
+*.log
+.tmp
+.temp
+.env                   # 环境变量文件（敏感信息，如数据库密码、API 密钥，必须排除！）
+.env.*                 # 所有环境变量变体（如 .env.development、.env.production）
+!.env.example          # 例外：若有示例环境文件（无敏感信息），可保留（需手动创建）
+
+
+# ==============================
+# 5. 子目录专项忽略（可选：若子目录未单独配置，可在这里补充；建议优先子目录自己配）
+# ==============================
+# 前端 client 专项（若 client 目录无 .gitignore，可加）
+# client/node_modules/
+# client/dist/
+# client/.env
+# client/.vite/
+
+# 后端 server 专项（若 server 目录无 .gitignore，可加）
+# server/node_modules/
+# server/dist/
+# server/.env
+# server/logs/
